@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Latch — Support</title>
+<meta name="description" content="Latch support: Screen Time permissions, shields, schedules, subscriptions, and how to reach a human.">
+<link rel="stylesheet" href="../styles.css?v=2">
+<style>
+  /* styles.css sets .card ul { padding-left: 1.2em } but has no ol rule,
+     so an ordered list would fall back to the 40px UA default and sit
+     further in than every list beside it. Matches them up. */
+  .card ol { padding-left: 1.2em; }
+  .card ol li { margin: 0.4em 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="brand" href="../">
+      <svg class="brand-mark" width="20" height="20" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="8.2" stroke="#5CE0B8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="43 8"/>
+        <circle cx="11" cy="2.6" r="1.6" fill="#5CE0B8"/>
+      </svg>
+      Latch
+    </a>
+    <nav class="tabs">
+      <a href="../support/" aria-current="page">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </nav>
+  </header>
+
+  <section class="doc-header">
+    <h1>Support</h1>
+    <p class="note">Last updated: August 2, 2026</p>
+  </section>
+
+  <p>Latch is made by one person. If something here doesn't answer your question, email <a href="mailto:keatnkeat3752@gmail.com">keatnkeat3752@gmail.com</a> and you'll get a reply from a human, usually within two business days. Telling me your iPhone model and iOS version saves us a round trip.</p>
+
+  <div class="card">
+
+    <h2>Screen Time permission</h2>
+    <p>Latch is built on Apple's Screen Time framework, and iOS will not let any app shield another app without your explicit permission. Latch asks for it once, during onboarding. If you decline, nothing in the app can block anything.</p>
+    <p><strong>To grant it after declining:</strong> open Latch and tap <em>Ask me again</em> on the recovery screen. If that screen doesn't appear, go to iOS Settings → Screen Time → App &amp; Website Activity and make sure it is on, then reopen Latch.</p>
+    <p><strong>If Latch is missing from Screen Time settings entirely,</strong> delete and reinstall the app. Your session history lives in the app's container and will not survive a reinstall, but your subscription will restore.</p>
+    <p>Screen Time permission can be revoked at any time in iOS Settings. Latch degrades to a permission screen rather than failing quietly.</p>
+
+    <h2>Shields aren't appearing</h2>
+    <p>Work down this list in order. The first three cover almost every report.</p>
+    <ol>
+      <li><strong>Check that a latch is actually running.</strong> The dial on the Home tab shows a countdown while a latch is active. If it's idle, nothing is shielded.</li>
+      <li><strong>Check that the app you opened is in your selection.</strong> Go to the Groups tab and confirm the app is in the group you latched. Picking a category does not always cover every app you'd expect it to; iOS decides category membership, not Latch.</li>
+      <li><strong>Confirm Screen Time permission is still granted</strong> (see above). Revoking it disables shielding with no warning.</li>
+      <li><strong>Restart your iPhone.</strong> iOS's Screen Time daemon occasionally stops applying shields until the device is restarted. This is an iOS-level issue and a restart clears it.</li>
+      <li><strong>Check Screen Time isn't managed by someone else.</strong> If your device is under Family Sharing parental controls or an employer's MDM profile, those can take precedence over Latch.</li>
+    </ol>
+
+    <h2>A schedule didn't fire</h2>
+    <p>Schedules register with iOS one activity per weekday, against a system budget of roughly 20. If a schedule fails to arm, Latch stores it disabled and shows a <em>Didn't arm · tap to retry</em> row on the card rather than pretending it worked.</p>
+    <p>If you see that row, you're likely at the system limit. Delete or disable a schedule you no longer use and tap retry. Reducing the number of weekdays on an existing rule frees budget too.</p>
+    <p>If a schedule looks armed but nothing happened, open the Schedules tab once. Latch checks its registrations against iOS every time that tab appears and re-arms anything that drifted.</p>
+
+    <h2>Getting out of a Golden Latch</h2>
+    <p>A Golden Latch is designed to have no exit. That is the entire feature, and it is working correctly when you can't stop it.</p>
+    <p>There is one deliberate way out: <strong>Settings → Golden Latch → press and hold the lockpick for 30 seconds.</strong> That spends one ticket and clears every no-bypass latch running at that moment, including any active golden schedule window, which is also disabled and demoted to an ordinary schedule so you have to turn it back on deliberately.</p>
+    <p>Tickets are limited on purpose. Deleting and reinstalling Latch does not give you more.</p>
+
+    <h2>The Focus tab is empty or blank</h2>
+    <p>The Focus tab draws real per-app numbers from Apple's Screen Time, inside a sandboxed system component. Two things cause an empty tab:</p>
+    <ul>
+      <li><strong>There's no data for that day yet.</strong> Screen Time reports usage with a delay, and a brand-new install has no history to show.</li>
+      <li><strong>The report came up blank on first open.</strong> Tap a different day in the week strip and then tap back. This is an iOS-side quirk in how those reports load.</li>
+    </ul>
+    <p>Latch cannot fix or verify those numbers. They come from Apple, and Latch only draws them.</p>
+
+    <h2>Widgets and the Lock Screen</h2>
+    <p>If a widget shows stale numbers, open Latch once. Widgets refresh on iOS's own schedule and opening the app forces an update.</p>
+    <p>A Live Activity only starts if Latch is open when the latch begins. If you start one from a widget, from Siri, or from the Action Button while Latch is fully closed, the Live Activity appears the next time you open the app. That's an ActivityKit restriction, not a bug in Latch.</p>
+
+    <h2>Subscriptions, billing, and refunds</h2>
+    <p>All purchases are handled by Apple. Latch never sees your payment details and has no ability to charge, refund, or cancel anything on your behalf.</p>
+    <ul>
+      <li><strong>Manage or cancel:</strong> iOS Settings → your name → Subscriptions → Latch Pro. Cancelling stops the next renewal; you keep Pro until the current period ends.</li>
+      <li><strong>Free trial:</strong> the yearly plan starts with 7 days free. Cancel at least 24 hours before it ends and you won't be charged.</li>
+      <li><strong>Refunds:</strong> request one from Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. Apple decides refunds, not Latch.</li>
+      <li><strong>Restore a purchase</strong> on a new device or after a reinstall: Latch → Settings → Restore Purchases. Use the same Apple Account you bought with.</li>
+      <li><strong>Lifetime</strong> is a single payment and never renews. There is nothing to cancel.</li>
+    </ul>
+    <p>If Restore Purchases finds nothing and you're certain you bought Pro, check that you're signed into the same Apple Account, then email me with the date of purchase.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Delete the app. Everything Latch stores lives on your device, so removing the app removes all of it: sessions, stats, streaks, schedules, and settings. There is no server holding a copy, because there is no server. See the <a href="../privacy/">Privacy Policy</a> for the full picture.</p>
+    <p>One exception: a small counter tracking free Golden Latch trials lives in your device Keychain and survives a reinstall by design.</p>
+
+    <h2>Requirements</h2>
+    <p>iPhone running iOS 18 or later. Latch does not currently support iPad, Mac, or Apple Watch.</p>
+
+    <h2>Reporting a bug or asking for a feature</h2>
+    <p>Email <a href="mailto:keatnkeat3752@gmail.com">keatnkeat3752@gmail.com</a>. For a bug, the most useful things you can include are your iPhone model, your iOS version, the Latch version from Settings, and what you did right before it went wrong.</p>
+
+  </div>
+
+  <footer class="site-footer">
+    <span><a href="../">← Back to Latch</a></span>
+    <span><a href="mailto:keatnkeat3752@gmail.com">keatnkeat3752@gmail.com</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
