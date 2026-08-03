@@ -75,6 +75,7 @@ a:hover {
 .brand-mark {
   display: block;
   flex: none;
+  border-radius: 22%;
 }
 
 .tabs {
